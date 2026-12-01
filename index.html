@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Exemplo | Clínica Dentária</title>
+<meta name="description" content="Modelo de página para clínicas dentárias — Boss Gestor. Troque nome, fotos, serviços e contactos pelos do cliente real.">
+<!--
+  MODELO BOSS GESTOR — NICHO: DENTISTA
+  Este ficheiro é um molde. Para usar com um cliente real, troque:
+  1) Nome do negócio (procure "DENTAL EXEMPLO" / "Dental Exemplo")
+  2) Fotos (procure os blocos .ph-img)
+  3) Serviços, preços e textos de cada secção
+  4) Contactos: WhatsApp (procure "351910000000"), morada, horário, mapa
+  5) Cores: variáveis no :root abaixo
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1B3C;
+    --blue:#2F5EDE;
+    --blue-dark:#1E3FA8;
+    --sky:#EEF3FF;
+    --paper:#FFFFFF;
+    --line:#E3E8F3;
+    --muted:#5C6786;
+    --ink:#101935;
+    --green:#1FB06B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.2;color:var(--navy);}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:14.5px;cursor:pointer;border:none;transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(47,94,222,.3);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(47,94,222,.38);}
+  .btn-dark{background:var(--navy);color:#fff;}
+  .btn-dark:hover{transform:translateY(-2px);}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);}
+  .check{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#E6EEFF;color:var(--blue);font-size:12px;flex:0 0 auto;}
+
+  /* TOPBAR */
+  .topbar{background:var(--navy);color:#C9D2EC;font-size:13px;}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:9px 24px;flex-wrap:wrap;gap:6px;}
+  .topbar .left{display:flex;gap:22px;flex-wrap:wrap;}
+  .topbar .left span{display:inline-flex;align-items:center;gap:6px;}
+  .topbar svg{width:14px;height:14px;opacity:.8;}
+  .topbar .socials{display:flex;gap:10px;}
+  .topbar .socials a{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11px;}
+
+  /* HEADER */
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:var(--navy);display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .nav-links{display:none;gap:26px;font-weight:600;font-size:14.5px;color:var(--navy);}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .icon-btn{width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;}
+  .mobile-toggle{display:flex;cursor:pointer;}
+  .mobile-menu{display:none;flex-direction:column;background:#fff;border-top:1px solid var(--line);}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:14px 24px;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);}
+
+  /* HERO */
+  .hero{background:var(--sky);position:relative;overflow:hidden;padding:48px 0 0;}
+  .hero-inner{display:flex;flex-direction:column;gap:36px;position:relative;z-index:2;padding-bottom:60px;}
+  .hero-text h1{font-size:34px;margin:8px 0 16px;}
+  .hero-text h1 b{color:var(--blue);}
+  .hero-text p{color:var(--muted);font-size:15.5px;max-width:460px;margin-bottom:26px;}
+  .hero-ctas{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .watch{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--navy);}
+  .watch .play{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(15,27,60,.12);}
+  .hero-photo{position:relative;display:flex;justify-content:center;}
+  .hero-photo .blob{position:absolute;width:280px;height:280px;background:var(--blue);border-radius:48% 52% 60% 40%/50% 45% 55% 50%;top:-10px;right:10%;z-index:0;}
+  .hero-photo .ph-img{position:relative;z-index:1;width:260px;height:320px;border-radius:24px;overflow:hidden;box-shadow:0 24px 40px rgba(15,27,60,.18);}
+  .hero-photo .ph-img img{width:100%;height:100%;object-fit:cover;}
+  .hero-badge{position:absolute;z-index:2;bottom:18px;left:calc(50% - 150px);background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 10px 24px rgba(15,27,60,.15);display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--navy);}
+  .hero-badge .stars{color:#F5A623;font-size:12px;}
+
+  /* BOOKING BAR */
+  .booking{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(15,27,60,.12);margin-top:-34px;position:relative;z-index:5;padding:22px;display:flex;flex-direction:column;gap:16px;}
+  .booking .wrap{padding:0;}
+  .b-fields{display:grid;grid-template-columns:1fr;gap:14px;}
+  .b-field{display:flex;flex-direction:column;gap:6px;border-right:none;}
+  .b-field label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
+  .b-field label svg{width:13px;height:13px;color:var(--blue);}
+  .b-field input{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px;color:var(--navy);}
+  .b-field input:focus{outline:none;border-color:var(--blue);}
+  .booking .btn{width:100%;justify-content:center;}
+
+  /* TICKER */
+  .ticker{background:var(--navy);overflow:hidden;padding:14px 0;white-space:nowrap;}
+  .ticker-track{display:inline-flex;animation:scroll 22s linear infinite;}
+  .ticker-track span{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:14px;padding:0 28px;text-transform:uppercase;letter-spacing:.03em;}
+  .ticker-track span.dot{color:var(--blue);padding:0;font-size:16px;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* ABOUT */
+  .about{padding:64px 0;}
+  .about-grid{display:flex;flex-direction:column;gap:40px;}
+  .about-photo{position:relative;}
+  .about-photo .ph-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3.1;box-shadow:0 20px 40px rgba(15,27,60,.12);}
+  .about-photo .ph-img img{width:100%;height:100%;object-fit:cover;}
+  .about-photo .years-badge{position:absolute;bottom:-18px;right:18px;background:var(--blue);color:#fff;border-radius:16px;padding:16px 20px;text-align:center;box-shadow:0 14px 30px rgba(47,94,222,.35);}
+  .about-photo .years-badge b{display:block;font-size:26px;font-family:'Poppins',sans-serif;}
+  .about-photo .years-badge span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.9;}
+  .about-text h2{font-size:28px;margin:8px 0 14px;}
+  .about-text > p{color:var(--muted);font-size:15px;margin-bottom:20px;}
+  .about-list{display:flex;flex-direction:column;gap:14px;margin-bottom:26px;}
+  .about-list li{display:flex;align-items:flex-start;gap:12px;font-weight:600;font-size:14.5px;color:var(--navy);}
+
+  /* SERVICES */
+  .services{padding:64px 0;background:var(--sky);}
+  .sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px;}
+  .sec-head h2{font-size:28px;}
+  .svc-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+  .svc-card{background:#fff;border-radius:16px;padding:26px 22px;box-shadow:0 10px 26px rgba(15,27,60,.06);transition:transform .2s ease;}
+  .svc-card:hover{transform:translateY(-4px);}
+  .svc-icon{width:52px;height:52px;border-radius:14px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .svc-card h3{font-size:17px;margin-bottom:8px;}
+  .svc-card p{color:var(--muted);font-size:14px;margin-bottom:14px;}
+  .svc-card a{color:var(--blue);font-weight:700;font-size:13.5px;}
+
+  /* STATS */
+  .stats{padding:46px 0;background:var(--navy);}
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;text-align:center;}
+  .stat b{display:block;font-family:'Poppins',sans-serif;font-size:30px;color:#fff;}
+  .stat span{color:#9FACD1;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
+
+  /* PRICING */
+  .pricing{padding:64px 0;}
+  .price-card{background:var(--navy);border-radius:22px;padding:34px 26px;color:#fff;max-width:480px;position:relative;overflow:hidden;}
+  .price-card::before{content:"";position:absolute;width:220px;height:220px;background:var(--blue);opacity:.25;border-radius:50%;top:-80px;right:-80px;}
+  .price-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;position:relative;z-index:1;}
+  .price-top h3{color:#fff;font-size:19px;}
+  .price-tag{font-family:'Poppins',sans-serif;font-size:32px;font-weight:800;}
+  .price-card .desc{color:#B9C3E6;font-size:14px;margin-bottom:18px;position:relative;z-index:1;}
+  .price-list{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;position:relative;z-index:1;}
+  .price-list li{display:flex;align-items:center;gap:10px;font-size:14px;}
+  .price-list .check{background:rgba(255,255,255,.14);color:#6FE3A8;}
+  .price-list li.no .check{background:rgba(255,255,255,.1);color:#FF9B9B;}
+
+  /* HOW IT WORKS */
+  .how{padding:64px 0;background:var(--sky);}
+  .step{display:flex;gap:18px;margin-bottom:26px;align-items:flex-start;}
+  .step b{font-family:'Poppins',sans-serif;font-size:26px;color:var(--blue);flex:0 0 auto;min-width:42px;}
+  .step h3{font-size:16.5px;margin-bottom:4px;}
+  .step p{color:var(--muted);font-size:14px;}
+
+  /* FAQ */
+  .faq{padding:64px 0;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--navy);}
+  .faq-q .plus{transition:transform .2s ease;color:var(--blue);font-size:20px;flex:0 0 auto;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;padding:0 0;}
+  .faq-item.open .faq-a{max-height:200px;padding-bottom:16px;}
+  .faq-a p{font-size:14px;color:var(--muted);}
+
+  /* FOOTER */
+  footer{background:#0C1733;color:#C9D2EC;padding:48px 0 24px;}
+  footer .logo{color:#fff;}
+  footer p.desc{margin:12px 0 20px;font-size:14px;max-width:320px;}
+  footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
+  .foot-col{margin-bottom:32px;}
+  .foot-col li{padding:6px 0;font-size:14px;}
+  .foot-phone{color:#fff;font-size:20px;font-weight:700;margin:4px 0;}
+  .foot-note{font-size:12.5px;color:#8591B8;}
+  .map-box{background:#152450;border-radius:14px;padding:18px;margin-top:10px;}
+  .map-frame{width:100%;border-radius:10px;overflow:hidden;margin-top:14px;display:none;}
+  .map-frame iframe{width:100%;height:220px;border:0;display:block;}
+  .bottom-bar{border-top:1px solid #203061;margin-top:24px;padding-top:20px;
+    display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:#8591B8;}
+  .socials{display:flex;gap:10px;}
+  .socials a{width:34px;height:34px;border-radius:50%;background:#152450;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+
+  /* FLOATING WHATSAPP */
+  .wa-float{
+    position:fixed;bottom:20px;right:20px;z-index:60;width:58px;height:58px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25);
+  }
+  .wa-float svg{width:28px;height:28px;}
+
+  /* WATERMARK / CREDIT BADGE */
+  .bg-watermark{
+    position:fixed;bottom:18px;left:18px;z-index:60;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(15,27,60,.85);color:#DCE4FA;
+    padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.03em;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);backdrop-filter:blur(4px);
+  }
+  .bg-watermark b{color:#fff;font-weight:700;}
+  .bg-watermark svg{width:12px;height:12px;opacity:.8;}
+  @media (max-width:520px){ .bg-watermark{ font-size:10px;padding:7px 11px; } }
+
+  @media (min-width: 860px){
+    .nav-links{display:flex;}
+    .mobile-toggle{display:none;}
+    .hero-inner{flex-direction:row;align-items:center;justify-content:space-between;padding-bottom:70px;}
+    .hero-text{flex:1;}
+    .hero-text h1{font-size:44px;}
+    .hero-text p{font-size:16px;}
+    .hero-photo{flex:0 0 380px;}
+    .booking{flex-direction:row;align-items:center;padding:22px 26px;}
+    .b-fields{grid-template-columns:repeat(4,1fr);flex:1;}
+    .b-field{border-right:1px solid var(--line);padding-right:16px;}
+    .b-field:last-child{border-right:none;}
+    .booking .btn{width:auto;flex:0 0 auto;}
+    .about-grid{flex-direction:row;align-items:center;gap:56px;}
+    .about-photo{flex:0 0 420px;}
+    .about-text{flex:1;}
+    .sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between;}
+    .svc-grid{grid-template-columns:repeat(3,1fr);}
+    .stats-grid{grid-template-columns:repeat(4,1fr);}
+    .how-grid{display:flex;gap:40px;}
+    .how-grid .step{flex:1;flex-direction:column;}
+    .how-grid .step b{margin-bottom:10px;}
+    .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (000) 000-0000</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg> exemplo@dental.pt</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Rua do Exemplo, 123, Lisboa</span>
+    </div>
+    <div class="socials">
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Instagram">IG</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot">+</span>Dental<span style="color:var(--blue)">.</span></div>
+    <div class="nav-links">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre Nós</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://wa.me/351910000000" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <a class="btn btn-primary" href="https://wa.me/351910000000?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener" style="padding:11px 20px;">Marcar Consulta</a>
+      <div class="icon-btn mobile-toggle" id="menuToggle" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre Nós</a>
+    <a href="#faq">Perguntas Frequentes</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Cuidados Dentários de Topo, Só Para Si</p>
+        <h1>A Sua Melhor <b>Experiência Dentária</b> Começa Aqui</h1>
+        <p>Tratamentos dentários personalizados, com tecnologia moderna e uma equipa que trata de si como gostaria de ser tratado. Marque a sua consulta em menos de 1 minuto.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-dark" href="#servicos">Ver Serviços</a>
+          <div class="watch"><span class="play">▶</span> Ver Vídeo</div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="blob"></div>
+        <div class="ph-img">
+          <img src="https://images.pexels.com/photos/31043312/pexels-photo-31043312.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dentista a sorrir numa clínica moderna" loading="lazy">
+        </div>
+        <div class="hero-badge"><span class="stars">★★★★★</span> 4.9 de 500+ avaliações</div>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div class="b-fields">
+        <div class="b-field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Nome</label>
+          <input type="text" id="fName" placeholder="O seu nome">
+        </div>
+        <div class="b-field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telefone</label>
+          <input type="tel" id="fPhone" placeholder="O seu número">
+        </div>
+        <div class="b-field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Data Preferida</label>
+          <input type="date" id="fDate">
+        </div>
+        <div class="b-field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Hora Preferida</label>
+          <input type="time" id="fTime">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="bookAppointment()">Marcar Consulta</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Dentisteria Geral</span><span class="dot">✦</span>
+    <span>Branqueamento Dentário</span><span class="dot">✦</span>
+    <span>Implantes Dentários</span><span class="dot">✦</span>
+    <span>Selantes Dentários</span><span class="dot">✦</span>
+    <span>Ortodontia</span><span class="dot">✦</span>
+    <span>Canal Radicular</span><span class="dot">✦</span>
+    <span>Dentisteria Geral</span><span class="dot">✦</span>
+    <span>Branqueamento Dentário</span><span class="dot">✦</span>
+    <span>Implantes Dentários</span><span class="dot">✦</span>
+    <span>Selantes Dentários</span><span class="dot">✦</span>
+    <span>Ortodontia</span><span class="dot">✦</span>
+    <span>Canal Radicular</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo">
+        <div class="ph-img">
+          <img src="https://images.pexels.com/photos/19879741/pexels-photo-19879741.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dentista a realizar um tratamento numa clínica moderna" loading="lazy">
+        </div>
+        <div class="years-badge"><b>15+</b><span>Anos de Experiência</span></div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">Sobre Nós</p>
+        <h2>15 Anos de Experiência em Saúde Dentária</h2>
+        <p>Combinamos tecnologia moderna com um atendimento humano e próximo, para que cada visita à clínica seja tranquila — do check-up de rotina aos tratamentos mais avançados.</p>
+        <ul class="about-list">
+          <li><span class="check">✓</span> Serviços dentários em que pode confiar</li>
+          <li><span class="check">✓</span> Especialistas premiados em odontologia</li>
+          <li><span class="check">✓</span> Equipa dedicada a cada sorriso</li>
+        </ul>
+        <a class="btn btn-primary" href="#servicos">Saiba Mais</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Os Nossos Serviços</p>
+        <h2>Uma Vasta Gama de Serviços<br>Para o Seu Melhor Sorriso</h2>
+      </div>
+      <a class="btn btn-dark" href="https://wa.me/351910000000" target="_blank" rel="noopener">Ver Todos os Serviços</a>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2C8 2 5 5 5 9c0 3 1 4 1.5 7 .4 2.3 1 4 2.5 4 1.7 0 1.5-3 3-3s1.3 3 3 3c1.5 0 2.1-1.7 2.5-4 .5-3 1.5-4 1.5-7 0-4-3-7-7-7z"/></svg></div>
+        <h3>Dentisteria Geral</h3>
+        <p>Check-ups, limpezas e cuidados preventivos para manter o seu sorriso saudável todo o ano.</p>
+        <a href="#">Saiba mais →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6"/><path d="M8 6l4 2 4-2"/><path d="M9 10v8a3 3 0 0 0 3 3 3 3 0 0 0 3-3v-8"/></svg></div>
+        <h3>Implantes Dentários</h3>
+        <p>Soluções fixas e duradouras para substituir dentes em falta com total naturalidade.</p>
+        <a href="#">Saiba mais →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M4 14c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
+        <h3>Branqueamento Dentário</h3>
+        <p>Resultados visíveis e seguros, com acompanhamento profissional em cada etapa.</p>
+        <a href="#">Saiba mais →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15c1 1 5 1 6 0"/></svg></div>
+        <h3>Selantes Dentários</h3>
+        <p>Proteção extra contra cáries, especialmente recomendada para crianças e jovens.</p>
+        <a href="#">Saiba mais →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg></div>
+        <h3>Canal Radicular</h3>
+        <p>Tratamento preciso e confortável para salvar dentes com infeção ou dor intensa.</p>
+        <a href="#">Saiba mais →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7c4-3 12-3 16 0"/><path d="M4 12c4-2 12-2 16 0"/><path d="M4 17c4-1 12-1 16 0"/></svg></div>
+        <h3>Ortodontia</h3>
+        <p>Aparelhos tradicionais e alinhadores transparentes para corrigir o sorriso a seu ritmo.</p>
+        <a href="#">Saiba mais →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Dentisteria Geral</span><span class="dot">✦</span>
+    <span>Branqueamento Dentário</span><span class="dot">✦</span>
+    <span>Implantes Dentários</span><span class="dot">✦</span>
+    <span>Selantes Dentários</span><span class="dot">✦</span>
+    <span>Ortodontia</span><span class="dot">✦</span>
+    <span>Canal Radicular</span><span class="dot">✦</span>
+    <span>Dentisteria Geral</span><span class="dot">✦</span>
+    <span>Branqueamento Dentário</span><span class="dot">✦</span>
+    <span>Implantes Dentários</span><span class="dot">✦</span>
+    <span>Selantes Dentários</span><span class="dot">✦</span>
+    <span>Ortodontia</span><span class="dot">✦</span>
+    <span>Canal Radicular</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>500+</b><span>Pacientes Atendidos</span></div>
+      <div class="stat"><b>4.9★</b><span>Avaliação no Google</span></div>
+      <div class="stat"><b>15 Anos</b><span>De Experiência</span></div>
+      <div class="stat"><b>100%</b><span>Equipamento Esterilizado</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Primeiro Passo</p>
+    <h2 style="font-size:26px;margin-bottom:24px;">Comece com uma consulta de diagnóstico sem compromisso</h2>
+    <div class="price-card">
+      <div class="price-top">
+        <h3>Consulta de Diagnóstico</h3>
+        <div class="price-tag">0€</div>
+      </div>
+      <p class="desc">Avaliação completa e plano de tratamento personalizado, sem qualquer compromisso de compra.</p>
+      <ul class="price-list">
+        <li><span class="check">✓</span> Exame oral completo</li>
+        <li><span class="check">✓</span> Plano de tratamento explicado</li>
+        <li><span class="check">✓</span> Orçamento transparente</li>
+        <li class="no"><span class="check">✗</span> Sem letras miúdas</li>
+      </ul>
+      <a class="btn btn-primary" href="https://wa.me/351910000000?text=Ol%C3%A1!%20Quero%20marcar%20a%20consulta%20de%20diagn%C3%B3stico%20gratuita." target="_blank" rel="noopener">Marcar Consulta Grátis</a>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Como Funciona</p>
+        <h2>Três passos simples</h2>
+      </div>
+    </div>
+    <div class="how-grid">
+      <div class="step"><b>01</b><div><h3>Contacte-nos</h3><p>Escreva pelo WhatsApp a contar o que procura ou o que sente.</p></div></div>
+      <div class="step"><b>02</b><div><h3>Marcamos a sua consulta</h3><p>Escolhemos juntos o melhor dia e horário para si.</p></div></div>
+      <div class="step"><b>03</b><div><h3>Venha sorrir connosco</h3><p>Receção calma, sem pressa, focada em si e no seu conforto.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Dúvidas</p>
+        <h2>Perguntas Frequentes</h2>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Preciso de marcação prévia? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Sim, para garantirmos o melhor atendimento pedimos sempre marcação prévia, por WhatsApp ou telefone.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">A consulta de diagnóstico é mesmo gratuita? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Sim, a primeira consulta de diagnóstico não tem qualquer custo nem compromisso de tratamento.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Que formas de pagamento aceitam? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Aceitamos numerário, MB WAY, cartão e, em alguns tratamentos, planos em prestações.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Atendem crianças e adolescentes? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Sim, temos acompanhamento dedicado para pacientes de todas as idades, num ambiente calmo e acolhedor.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo"><span class="dot">+</span>Dental<span style="color:var(--blue)">.</span></div>
+        <p class="desc">Cuidados dentários de confiança, com tecnologia moderna e uma equipa que trata de si com atenção.</p>
+        <h4>Fale Connosco</h4>
+        <div class="foot-phone">+351 910 000 000</div>
+        <span class="foot-note">Chamada para a rede móvel nacional</span>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li>Dentisteria Geral</li>
+          <li>Implantes Dentários</li>
+          <li>Branqueamento Dentário</li>
+          <li>Ortodontia</li>
+          <li>Canal Radicular</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visite-nos</h4>
+        <p style="font-size:14px;margin-bottom:4px;">Rua do Exemplo, 123<br>1000-000 Lisboa</p>
+        <p style="font-size:13px;color:#8591B8;margin:10px 0 14px;">
+          Segunda–Sexta 09:00–13:00 · 14:00–19:00<br>
+          Sábado 09:00–13:00 · Domingo Fechado
+        </p>
+        <div class="map-box">
+          <button class="btn btn-ghost" style="width:100%;" onclick="showMap(this)">Mostrar Mapa</button>
+          <div class="map-frame" id="mapFrame">
+            <iframe src="https://www.google.com/maps?q=Lisboa&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+      <div>© 2026 Dental Exemplo, Lda. NIF 000 000 000 — Modelo Boss Gestor</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/351910000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm0 18.22c-1.5 0-2.95-.4-4.21-1.17l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.27-4.38c0-4.58 3.73-8.31 8.31-8.31 2.22 0 4.3.87 5.87 2.44a8.24 8.24 0 0 1 2.43 5.87c0 4.58-3.73 8.26-8.34 8.26z"/></svg>
+</a>
+
+<a class="bg-watermark" href="https://bossgestor.com" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+  Criado por <b>BOSS GESTOR</b>
+</a>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  function toggleFaq(el){
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  function showMap(btn){
+    document.getElementById('mapFrame').style.display = 'block';
+    btn.style.display = 'none';
+  }
+
+  function bookAppointment(){
+    const name = document.getElementById('fName').value || '—';
+    const phone = document.getElementById('fPhone').value || '—';
+    const date = document.getElementById('fDate').value || '—';
+    const time = document.getElementById('fTime').value || '—';
+    const msg = `Olá! Gostaria de marcar uma consulta.\nNome: ${name}\nTelefone: ${phone}\nData preferida: ${date}\nHora preferida: ${time}`;
+    window.open('https://wa.me/351910000000?text=' + encodeURIComponent(msg), '_blank');
+  }
+</script>
+
+</body>
+</html>
